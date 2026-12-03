@@ -1,36 +1,42 @@
-# NBA ML: Finding Complementary Fits for a Star Player
+## Main Result Regeneration
 
-CSCI 3052U Machine Learning I group project.
+Install the required packages:
 
-Team 27: Nooh Alavi, Alan Damy, Allen Blesson, Musa Zubair, Pasoon Akhunzada
+```bash
+python -m pip install -r requirements.txt
+```
 
-## What this project does
-We group NBA player-seasons (2016-2024) into play-style types using k-means and Gaussian Mixture Models. Then, for a given star player, we look for player types that complement their style.
+The raw dataset is included at `data/raw/nba_stats/Advanced.csv`.
 
-## Data
-- NBA Stats (1980-2024) by Rodney Carroll on Kaggle: https://www.kaggle.com/datasets/rodneycarroll78/nba-stats-1980-2024
-- License: CC0 (stats come from Basketball-Reference). More details in `data/README.md`.
-- Raw files are in `data/raw/nba_stats/`. The cleaned data is `data/processed/cleaned_nba.csv`.
+Run the full workflow from the repository folder:
 
-## Folders
-- `data/`: raw and cleaned data
-- `src/`: pipeline and baseline code
-- `results/`: baseline table and k selection results
-- `notebooks/`: EDA code from Milestone 2
-- `figures/`: plots used in the reports
-- `reports/`: milestone reports (PDF)
+```bash
+python reproduce.py
+```
 
+This command preprocesses the data, runs the experiments, performs player-disagreement analysis, and generates the final comparison table and figure.
 
+The experiments use seeds 0–9. The noise check uses seed 3052. K-means and GMM each use 10 initializations and a maximum of 300 iterations. Cluster counts are selected using mean validation silhouette.
 
-## How to run
-1. Install the packages: `pip install -r requirements.txt`
-2. Download the dataset into `data/raw/nba_stats/`
-3. Run the data pipeline: `python src/pipeline.py` (writes `data/processed/cleaned_nba.csv` and `log.json`)
-4. Run the baselines: `python src/baseline.py` (writes the files in `results/`)
+The workflow was tested on Windows with Python 3.14.6 and took approximately 28 seconds on the test computer. Runtime depends on hardware. Each run records its environment and runtime in `results/final/run_details.json`.
 
-## Releases
-- `v1.0-baseline`: Milestone 3 baseline reproduction
+### Expected Output
 
-## Other files
-- `AI_USE.md`: How we used AI tools
-- `CONTRIBUTIONS.md`: Who contributed to what
+- K-means: k=2, test silhouette approximately **0.301800 ± 0.000000**.
+- GMM with full covariance: k=3, test silhouette approximately **0.228527 ± 0.000372**.
+
+The values show mean ± sample standard deviation across ten seeds. This measures initialization variability on the fixed dataset.
+
+### Output Files
+
+- `results/final/main_table.md`: final comparison table.
+- `results/final/main_table.csv`: numerical results.
+- `results/final/main_comparison.png`: comparison figure with error bars.
+- `results/final/ablation_summary.csv`: controlled k=2 sensitivity results.
+- `results/final/selected_models.json`: selected model settings.
+- `results/final/run_details.json`: environment and runtime.
+- `results/experiments/player_disagreements.csv`: controlled k=2 disagreement cases.
+
+The older `results/baseline_table.md` and `results/summary.json` contain Milestone 3 results with different GMM settings. Use `results/final/` for the final comparison.
+
+The ablations and player-disagreement analysis use k=2 for both models. Disagreement between models is not a ground-truth error rate.

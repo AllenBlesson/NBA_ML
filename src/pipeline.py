@@ -12,7 +12,6 @@ LOG_PATH = ROOT / "data" / "processed" / "log.json"
 FEATURES=["usg_percent","ts_percent","x3p_ar","ast_percent","trb_percent"]
 
 ID_COLS=["player","season","tm",'mp']
-OPTIONAL_COLS=["pos"]
 FIRST_SEASON,LAST_SEASON=2016,2024
 MIN_MINUTES=500
 
@@ -29,11 +28,11 @@ def assign_split(season):
         return "test"
 def load_clean(path=RAW_PATH):
     adv = pd.read_csv(path)
-    cols = ID_COLS + FEATURES
+    cols = ID_COLS + FEATURES + ["pos"]
     missing = [c for c in cols if c not in adv.columns]
     if missing:
         raise SystemExit(f"Missing columns: {missing}\nAvailable: {list(adv.columns)}")
-    keep = cols + [c for c in OPTIONAL_COLS if c in adv.columns]
+    keep = cols
 
     log = {"raw_rows": len(adv)}
     df = adv[keep].copy()

@@ -188,8 +188,3 @@ plt.show()
 # Show a few examples
 print("\nExample players:")
 print(df.sample(5))
-
-# Save cleaned data
-df.to_csv("NBA_ML/data/processed/cleaned_nba.csv", index=False)
-
-print("\nCleaned data saved to NBA_ML/data/processed/cleaned_nba.csv")
