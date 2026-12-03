@@ -1,0 +1,25 @@
+{
+  "selected_k": {
+    "GMM": 3,
+    "K-means": 2
+  },
+  "selection_metric": "mean validation silhouette",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "n_init": 10,
+  "max_iter": 300,
+  "gmm_covariance": "full",
+  "analysis_k": 2,
+  "noise_seed": 3052,
+  "noise_sd": 0.25
+}
